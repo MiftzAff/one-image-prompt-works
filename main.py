@@ -1,19 +1,14 @@
-"""Write the two-line image prompt entry to /output/entry.txt."""
+#!/usr/bin/env python3
+"""Print one reusable image prompt that always lands a concrete scene."""
 
-import os
-
-ENTRY = (
-    "[Subject] mid-action by a rainy window, eye-level, lived-in room, "
-    "unposed, colors as found.\n"
-    "Forced detail: rain beading on the frame."
+PROMPT = (
+    "[Subject] caught mid-action beside a rainy window, eye-level, "
+    "lived-in room, chipped mug in hand, unposed, colors as found.\n"
 )
 
 
 def main() -> None:
-    output = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
-    os.makedirs(os.path.dirname(output) or ".", exist_ok=True)
-    with open(output, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY + "\n")
+    print(PROMPT, end="")
 
 
 if __name__ == "__main__":
